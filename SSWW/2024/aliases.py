@@ -476,8 +476,8 @@ nlosig_path = NLOsig_SFs
 nlosig_shifts = ['', 'Up', 'Down']
 
 nlosig_types = {
-    'WW': {'hist': 'hWW_KF_CMS', 'samples': ['WW_DPS', 'VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT', 'WW_EWK', 'WW_Int', 'WW_QCD']},
-    'WZ': {'hist': 'hWZ_KF_CMS', 'samples': ['WZJJ_EWK', 'WZJJ_Int', 'WZJJ_QCD', 'WZSJJ_EWK', 'WZSJJ_QCD']},
+    'WW': {'hist': 'hWW13p6_KF_CMS', 'samples': ['VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT', 'WW_EWK']},
+    'WZ': {'hist': 'hWZ_KF_CMS', 'samples': ['WZJJ_EWK', 'WZSJJ_EWK']},
 }
 
 for stype, cfg in nlosig_types.items():

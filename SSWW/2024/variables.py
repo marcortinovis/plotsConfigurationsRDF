@@ -31,6 +31,27 @@ variables['nlep'] = {
     'fold' : 2
 }
 
+### mcortino
+# variables['nPU'] = {
+#     'name' : 'Pileup_nPU', ## data does not have it! (thus Fake)
+#     'range': (100, 0, 100),
+#     'xaxis': 'nPU',
+#     'fold' : 2
+# }
+variables['npvs'] = {
+    'name' : 'PV_npvs',
+    'range': (25, 0, 100),
+    'xaxis': 'n_vtx',
+    'fold' : 2
+}
+variables['npvs_good'] = {
+    'name' : 'PV_npvsGood',
+    'range': (25, 0, 100),
+    'xaxis': 'n_vtx_good',
+    'fold' : 2
+}
+###
+
 
 '''
 

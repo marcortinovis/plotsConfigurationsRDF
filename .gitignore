@@ -212,6 +212,8 @@ plots
 rootFile
 datacards
 Makefile
+snapshots
+MakefileSnapshot
 
 
 # Except ROOT files in utils/

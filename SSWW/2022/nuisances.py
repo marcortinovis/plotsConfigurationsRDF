@@ -30,6 +30,8 @@ fakeDirectory = os.path.join(treeBaseDir, dataReco, fakeSteps)
 dataDirectory = os.path.join(treeBaseDir, dataReco, dataSteps)
 print(treeBaseDir)
 
+
+'''
 # merge cuts
 _mergedCuts = []
 for cut in list(cuts.keys()):
@@ -54,6 +56,7 @@ cuts2j = _mergedCuts
 # # # 2025: 125.07 fb⁻¹ (±5%) — preliminare
 # # # 2026: nessuna incertezza disponibile ancora
 
+'''
 
 nuisances['lumi_1'] = {
     'name': 'lumi_1',
@@ -61,6 +64,8 @@ nuisances['lumi_1'] = {
     'samples': dict((skey, '1.0138') for skey in mc)
 }
 
+
+'''
 nuisances['JER'] = {
     'name': 'CMS_res_j_2022',
     'skipCMS' : 1,
@@ -136,6 +141,8 @@ nuisances['lepres'] = {
     'AsLnN': '0'
 }
 
+'''
+
 # # ## B-tagger
 # # Fixed BTV SF variations
 nuisance_sources = {
@@ -158,7 +165,27 @@ for flavour in ['bc', 'light']:
             'samples': dict((skey, btag_syst) for skey in mc),
         }
 
-# '''
+
+### NLO signal SF uncertainty
+nlosig_types = { ### should match the one in aliases.py
+    'WW': {'hist': 'hWW_KF_CMS', 'samples': ['VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT', 'WW_EWK']},
+    'WZ': {'hist': 'hWZ_KF_CMS', 'samples': ['WZJJ_EWK', 'WZSJJ_EWK']},
+}
+
+for stype, cfg in nlosig_types.items():
+    nom  = f'NLOsignalSF{stype}'                      # matches the alias keys
+    syst = [f'{nom}Up/{nom}', f'{nom}Down/{nom}']
+    nuisances[f'NLOsignalSF{stype}'] = {
+        'name'    : f'CMS_NLOsignalSF{stype}',        # CMS_NLOsignalSFWW, CMS_NLOsignalSFWZ
+        'skipCMS' : 1,
+        'kind'    : 'weight',
+        'type'    : 'shape',
+        'samples' : dict((skey, syst) for skey in cfg['samples']),
+    }
+###
+
+
+'''
 # for source in nuisance_sources['bc']:
 #     btag_syst = [f'btagSFbc_up_{source}/btagSFbc', f'btagSFbc_down_{source}/btagSFbc']
 #     if source == 'statistic':
@@ -183,7 +210,6 @@ for flavour in ['bc', 'light']:
 #         'type': 'shape',
 #         'samples': dict((skey, btag_syst) for skey in mc),
 #     }
-# '''
 
 # ##### Standard B-tagger
 
@@ -450,4 +476,4 @@ nuisances['QCDscale_CRSR_accept_dytt']  = {
                  'hww2l2v_13TeV_dytt_of2j_vh2j'
                 ]
               }
-
+'''

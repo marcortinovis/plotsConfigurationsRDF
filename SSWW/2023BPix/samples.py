@@ -5,9 +5,9 @@ searchFiles = SearchFiles()
 useXROOTD = False
 redirector = 'root://eoscms.cern.ch/'
 
-mcProduction = 'Summer23BPix_130x_nAODv12_Full2023BPixv12'
+mcProduction = 'Summer23BPix_130x_nAODv12_Full2023BPixv12__old'
 mcSteps      = 'MCl2loose2023BPixv12__MCCorr2023BPixv12JetScaling__l2tight'
-dataReco     = 'Run2023BPix_Prompt_nAODv12_Full2023BPixv12'
+dataReco     = 'Run2023BPix_Prompt_nAODv12_Full2023BPixv12__old'
 dataSteps    = 'DATAl2loose2023BPixv12__l2loose'
 fakeSteps    = 'DATAl2loose2023BPixv12__l2loose'
 
@@ -198,7 +198,7 @@ samples['ggWW'] = {
 files = nanoGetSampleFiles(mcDirectory, 'WZJJ_EWK')
 samples['WZJJ_EWK'] = {
     'name': files,
-    'weight': mcCommonWeight + ' * (Gen_ZGstar_mass >= 50)',
+    'weight': mcCommonWeight + ' * (Gen_ZGstar_mass >= 50)' + ' * (NLOsignalSFWZ)', ### mcortino: added NLO SF
     'MaxEventsPerJob': 1000000,
 }
 
@@ -347,7 +347,7 @@ addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG600", "(Gen_ZGstar_mass > 0 
 files =  nanoGetSampleFiles(mcDirectory, "WZJJ_EWK")
 samples['WZSJJ_EWK'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * (NLOsignalSFWZ)', ### mcortino: added NLO SF
     'MaxEventsPerJob': 1000000,
 }
 
@@ -410,8 +410,8 @@ samples['qqH_hww'] = {
 
 ### mcortino: not found nanoGetSampleFiles(mcDirectory, 'VH-HToNon2B') | \
 ### and nanoGetSampleFiles(mcDirectory, 'GluGluHToZZTo4L_M125') | \
+### nanoGetSampleFiles(mcDirectory, 'VBFHToTauTau_M125') | \ #mcortino: problems with ps weights, [1] array
 files = nanoGetSampleFiles(mcDirectory, 'ttHToNonbb_M125') | \
-        nanoGetSampleFiles(mcDirectory, 'VBFHToTauTau_M125') | \
         nanoGetSampleFiles(mcDirectory, 'VBFHToZZTo4L_M125') | \
         nanoGetSampleFiles(mcDirectory, 'GluGluHToTauTau_M125')
 
@@ -452,7 +452,7 @@ samples['VBS_SSWW'] = {
 files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_LL')
 samples['VBS_SSWW_WWCM_LL'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * (NLOsignalSFWW)', ### mcortino: added NLO SF,
     'MaxEventsPerJob': 500000,
 }
 
@@ -460,7 +460,7 @@ samples['VBS_SSWW_WWCM_LL'] = {
 files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_TL')
 samples['VBS_SSWW_WWCM_TL'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * (NLOsignalSFWW)', ### mcortino: added NLO SF,
     'MaxEventsPerJob': 500000,
 }
 
@@ -468,7 +468,7 @@ samples['VBS_SSWW_WWCM_TL'] = {
 files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_TT')
 samples['VBS_SSWW_WWCM_TT'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * (NLOsignalSFWW)', ### mcortino: added NLO SF,
     'MaxEventsPerJob': 500000,
 }
 
@@ -476,7 +476,7 @@ samples['VBS_SSWW_WWCM_TT'] = {
 files = nanoGetSampleFiles(mcDirectory, 'WpWpJJ_EWK_noTop')
 samples['WW_EWK'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * (NLOsignalSFWW)', ### mcortino: added NLO SF,
     'MaxEventsPerJob': 500000,
 }
 

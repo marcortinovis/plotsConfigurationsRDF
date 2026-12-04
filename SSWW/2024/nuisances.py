@@ -62,6 +62,7 @@ cuts2j = _mergedCuts
 # 2025: 125.07 fb⁻¹ (±5%) — preliminare
 # 2026: nessuna incertezza disponibile ancora
 
+'''
 
 nuisances['lumi_1'] = {
     'name': 'lumi_1',
@@ -81,6 +82,8 @@ nuisances['lumi_3'] = {
     'samples': dict((skey, '1.0144') for skey in mc)
 }
 
+
+'''
 
 nuisances['JER'] = {
     'name': 'CMS_res_j_2024',
@@ -162,6 +165,7 @@ nuisances['lepres'] = {
     'folderDown': makeMCDirectory('leptonResolutiondo_suffix'),
     'AsLnN': '0'
 }
+
 '''
 
 # # ## B-tagger
@@ -187,10 +191,11 @@ for flavour in ['bc', 'light']:
         }
 
 
+
 ### NLO signal SF uncertainty
 nlosig_types = { ### should match the one in aliases.py
-    'WW': {'hist': 'hWW_KF_CMS', 'samples': ['WW_DPS', 'VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT', 'WW_EWK', 'WW_Int', 'WW_QCD']},
-    'WZ': {'hist': 'hWZ_KF_CMS', 'samples': ['WZJJ_EWK', 'WZJJ_Int', 'WZJJ_QCD', 'WZSJJ_EWK', 'WZSJJ_QCD']},
+    'WW': {'hist': 'hWW13p6_KF_CMS', 'samples': ['VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT', 'WW_EWK']},
+    'WZ': {'hist': 'hWZ_KF_CMS', 'samples': ['WZJJ_EWK', 'WZSJJ_EWK']},
 }
 
 for stype, cfg in nlosig_types.items():

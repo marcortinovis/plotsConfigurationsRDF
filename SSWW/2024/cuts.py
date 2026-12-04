@@ -17,7 +17,25 @@ supercut = (
     ' && (CleanJet_pt.size() > 1 ? abs(CleanJet_eta[1]) : 99) < 5.0'
 )
 
+cuts['supercut_only'] = 'true' ### mcortino: to count preselection yields
 
+cuts['preselections_WW'] = { ### mcortino
+    'expr': (
+        ' PuppiMET_pt > 30'
+        ' && zstar_max < 0.75'
+        ' && mjj > 500'
+        ' && detajj > 2.5'
+    ),
+}
+
+cuts['preselections_WZ'] = { ### mcortino
+    'expr': (
+        ' PuppiMET_pt > 30'
+        ' && zstar_max < 1.'
+        ' && mjj > 500'
+        ' && detajj > 2.5'
+    ),
+}
 
 # # ------------------------------------------------
 # # FR QCD Enriched Region

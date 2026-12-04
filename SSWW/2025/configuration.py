@@ -2,7 +2,7 @@
 
 tag = 'SSWW'
 # tagger = '091126_test'
-tagger = '261026_1030'
+tagger = '261125_2230'
 
 # used by mkShape to define output directory for root files
 outputDir = 'rootFile/' + tagger
