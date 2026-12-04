@@ -136,6 +136,43 @@ aliases['Top_pTrw'] = {
 
 
 
+#
+# examples for morphing on the fly
+#
+
+#
+# With redefinition of variable, this variable is NOT varied by the nuisances,
+# unless explicitly mentioned.
+# E.g. scale up/down will not affect this variable as it has been morphed
+# If you want to change the variable and propagate also in vary,
+# that is if you want to perform the morphing also in the varied version of the variable
+# the solution is "define" a new variable and use that one
+#
+# If in this last case you want to morph only MC and not data,
+# you need to define a morphing function that will deal with unity in case of data
+# E.g. using "LS" as a flag for data or run-number or other things ...
+# Be creative!
+#
+
+aliases['mll'] = {
+  'external' : "code/morphmll.c",
+  'variables': ["mll"],
+  'function' : 'new_mass',
+  'type'     : 'redefine',    # this would use "redefine", for example for morphing
+  'samples': mcALL
+}
+
+
+
+aliases['pt1'] = {
+  'expr': '0.9f*CleanJet_pt[0]',  # 0.9f and not 0.9 because I want the result float and not double (nanoaod has mostly float)
+  'type'     : 'redefine',    # this would use "redefine", for example for morphing
+  'samples': mcALL
+}
+
+
+
+
 
 #
 # external defined variable: c++ code
@@ -170,10 +207,6 @@ aliases['myVariableBDT'] = {
   'xmlfile'  : 'code/TMVAClassification_BDTG.weights.xml',
   'samples': ALL
 }
-
-
-
-
 
 
 

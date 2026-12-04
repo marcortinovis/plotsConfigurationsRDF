@@ -32,9 +32,15 @@ Check if done:
 
     mkShapes.py  --pycfg=configuration.py --checkBatch
 
+Resubmit:
+
+    mkShapes.py  --pycfg=configuration.py --checkBatch --resubmit
+    mkShapes.py  --pycfg=configuration.py --resubmit
+
 Hadd the root files:
 
     mkShapes.py  --pycfg=configuration.py --hadd
+    mkShapes.py  --pycfg=configuration.py --haddBatch
 
 
 Plot:

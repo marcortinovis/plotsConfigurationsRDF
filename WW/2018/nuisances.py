@@ -12,11 +12,6 @@ def makeMCDirectory(var=""):
         return "/".join([_treeBaseDir, mcProduction, mcSteps + "__" + var])
 
 
-# mcALL     = [skey for skey in samples if skey not in ('DATA', 'Fake_lep')]
-
-
-
-
 
 
 
